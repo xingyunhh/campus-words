@@ -190,7 +190,10 @@ html, body { height: 100%; overflow: hidden; background: #f7f8fa; color: #222; }
   <div id="page-home" class="page active">
     <div class="header-title">
       <span>今日学习</span>
-      <span style="font-size:14px;color:#4080ff;cursor:pointer;" onclick="switchTab('library')">切换词库</span>
+      <div style="display:flex;align-items:center;gap:14px">
+        <span style="font-size:14px;color:#4080ff;cursor:pointer;" onclick="switchTab('library')">切换词库</span>
+        <button type="button" aria-label="数据备份" title="数据备份" onclick="switchTab('backup')" style="border:0;background:#eef3ff;color:#4080ff;border-radius:12px;width:38px;height:38px;font-size:21px;cursor:pointer">⚙</button>
+      </div>
     </div>
     <div id="home-content"></div>
   </div>
@@ -372,8 +375,29 @@ html, body { height: 100%; overflow: hidden; background: #f7f8fa; color: #222; }
   </div>
 
   <div id="page-practice" class="page">
+    <div class="inner-back" onclick="switchTab('home')">← 返回学习</div>
     <div class="header-title">专项练习</div>
     <div id="practice-content"></div>
+  </div>
+
+  <div id="page-backup" class="page">
+    <div class="inner-back" onclick="switchTab('home')">← 返回学习</div>
+    <div class="header-title">数据备份</div>
+    <div class="feature-card">
+      <div class="feature-title">保护你的学习数据</div>
+      <div class="feature-muted" style="line-height:1.7;margin:8px 0 16px">备份包含学习进度、复习记录、每日统计、自定义词库和当前词库选择。建议定期导出，并将文件保存到安全的位置。</div>
+      <button class="feature-btn" style="width:100%;margin-bottom:10px" onclick="exportStudyBackup()">导出数据备份</button>
+      <button class="feature-btn" style="width:100%;background:#eef3ff;color:#3478ef;box-shadow:none" onclick="document.getElementById('backup-file-input').click()">恢复数据备份</button>
+      <input id="backup-file-input" type="file" accept=".json,application/json" style="display:none" onchange="importStudyBackup(this)">
+      <div class="feature-muted" style="margin-top:12px;line-height:1.6">注意：恢复备份会替换本应用对应的学习数据。恢复前请先导出一份当前备份。</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-title">备份内容</div>
+      <div class="word-row"><span>学习进度与掌握状态</span><span>✓</span></div>
+      <div class="word-row"><span>复习计划与错词记录</span><span>✓</span></div>
+      <div class="word-row"><span>每日学习统计</span><span>✓</span></div>
+      <div class="word-row"><span>自定义词库及词库选择</span><span>✓</span></div>
+    </div>
   </div>
 
   <div id="page-stats" class="page">
@@ -385,7 +409,6 @@ html, body { height: 100%; overflow: hidden; background: #f7f8fa; color: #222; }
     <div class="nav-item active" id="nav-home" onclick="switchTab('home')"><div class="nav-icon">📖</div>学习</div>
     <div class="nav-item" id="nav-library" onclick="switchTab('library')"><div class="nav-icon">📚</div>词库</div>
     <div class="nav-item" id="nav-review" onclick="switchTab('review')"><div class="nav-icon">🔁</div>复习</div>
-    <div class="nav-item" id="nav-practice" onclick="switchTab('practice')"><div class="nav-icon">✍️</div>练习</div>
     <div class="nav-item" id="nav-stats" onclick="switchTab('stats')"><div class="nav-icon">📊</div>统计</div>
   </div>
 
@@ -924,7 +947,7 @@ function renderPracticeQuestion(){if(practiceIndex>=practiceItems.length){docume
 if(practiceMode==='spelling'){html+='<input id="spelling-answer" class="practice-input" placeholder="输入英文拼写" autocomplete="off" autocapitalize="none"><button class="feature-btn" style="width:100%" onclick="submitSpelling()">提交答案</button>'}
 else{var opts=[w];var pool=getActiveStudyBook().words.filter(function(x){return x.word!==w.word});pool.sort(function(){return Math.random()-.5});opts=opts.concat(pool.slice(0,3));opts.sort(function(){return Math.random()-.5});opts.forEach(function(o,i){var val=practiceMode==='en-zh'?o.mean:o.word;html+='<button class="practice-option" onclick="answerPractice('+i+')" id="practice-opt-'+i+'">'+String.fromCharCode(65+i)+'. '+escapeHtml(val)+'</button>'});window._practiceOptions=opts}
 html+='<div id="practice-feedback" class="feature-muted" style="margin-top:12px"></div><button id="practice-next" class="feature-btn" style="width:100%;margin-top:12px;display:none" onclick="nextPractice()">下一题</button></div>';document.getElementById('practice-content').innerHTML=html;practiceAnswered=false}
-function markPractice(ok){practiceAnswered=true;var w=practiceItems[practiceIndex],key=getCurrentUnit()+'|'+w.word,meta=getWordMeta(),m=meta[key]||{wrongCount:0,correctStreak:0,nextReviewAt:0};if(ok){practiceCorrect++;m.correctStreak=(m.correctStreak||0)+1;if(m.wrongCount>0)m.wrongCount=Math.max(0,m.wrongCount-1);var gap=[1,3,7,14,30][Math.min(m.correctStreak-1,4)];m.nextReviewAt=Date.now()+gap*86400000}else{m.wrongCount=(m.wrongCount||0)+1;m.correctStreak=0;m.nextReviewAt=Date.now()+10*60000}meta[key]=m;saveWordMeta(meta);updateDailyStats(ok);var fb=document.getElementById('practice-feedback');if(fb)fb.innerHTML=ok?'<span style="color:#15945b">回答正确！</span>':'<span style="color:#d44">回答错误。</span> 正确答案：'+escapeHtml(w.word)+' · '+escapeHtml(w.mean);var nx=document.getElementById('practice-next');if(nx)nx.style.display='block';}
+function markPractice(ok){practiceAnswered=true;var w=practiceItems[practiceIndex],key=getActiveUnitKey()+'|'+w.word,meta=getWordMeta(),m=meta[key]||{wrongCount:0,correctStreak:0,nextReviewAt:0};if(ok){practiceCorrect++;m.correctStreak=(m.correctStreak||0)+1;if(m.wrongCount>0)m.wrongCount=Math.max(0,m.wrongCount-1);var gap=[1,3,7,14,30][Math.min(m.correctStreak-1,4)];m.nextReviewAt=Date.now()+gap*86400000}else{m.wrongCount=(m.wrongCount||0)+1;m.correctStreak=0;m.nextReviewAt=Date.now()+10*60000}meta[key]=m;saveWordMeta(meta);updateDailyStats(ok);var fb=document.getElementById('practice-feedback');if(fb)fb.innerHTML=ok?'<span style="color:#15945b">回答正确！</span>':'<span style="color:#d44">回答错误。</span> 正确答案：'+escapeHtml(w.word)+' · '+escapeHtml(w.mean);var nx=document.getElementById('practice-next');if(nx)nx.style.display='block';}
 function answerPractice(i){if(practiceAnswered)return;var w=practiceItems[practiceIndex],o=window._practiceOptions||[],ok=o[i]&&o[i].word===w.word;var btn=document.getElementById('practice-opt-'+i);if(btn)btn.classList.add(ok?'correct':'wrong');o.forEach(function(x,j){if(x.word===w.word){var el=document.getElementById('practice-opt-'+j);if(el)el.classList.add('correct')}});markPractice(ok)}
 function submitSpelling(){if(practiceAnswered)return;var v=(document.getElementById('spelling-answer').value||'').trim().toLowerCase(),w=practiceItems[practiceIndex];markPractice(v===w.word.toLowerCase())}
 function nextPractice(){practiceIndex++;renderPracticeQuestion()}
@@ -1044,6 +1067,74 @@ function deleteCustomDictionary(id){
   renderCustomDictionaries();renderHome();
 }
 
+
+// 数据备份模块：只处理校园单词使用的本地数据键，不触碰浏览器其他数据
+var CAMPUS_BACKUP_KEYS = [
+  'wordKnow',
+  'wordMetaV1',
+  'dailyStatsV1',
+  'campus_custom_dictionaries',
+  'campus_active_custom_dictionary',
+  'currentUnit'
+];
+function renderBackupPage(){
+  var input=document.getElementById('backup-file-input');
+  if(input) input.value='';
+}
+function exportStudyBackup(){
+  try{
+    var payload={app:'campus-words',backupVersion:1,createdAt:new Date().toISOString(),data:{}};
+    CAMPUS_BACKUP_KEYS.forEach(function(key){payload.data[key]=localStorage.getItem(key);});
+    var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+    var url=URL.createObjectURL(blob);
+    var a=document.createElement('a');
+    a.href=url;
+    a.download='校园单词_数据备份_'+new Date().toISOString().slice(0,10)+'.json';
+    document.body.appendChild(a);a.click();document.body.removeChild(a);
+    setTimeout(function(){URL.revokeObjectURL(url);},1000);
+    alert('数据备份文件已生成，请确认已保存到手机。');
+  }catch(err){console.error(err);alert('导出失败，请检查设备存储空间后重试。');}
+}
+function importStudyBackup(input){
+  var file=input&&input.files&&input.files[0];
+  if(!file)return;
+  var reader=new FileReader();
+  reader.onload=function(){
+    var parsed;
+    try{
+      parsed=JSON.parse(String(reader.result||''));
+      if(!parsed||parsed.app!=='campus-words'||parsed.backupVersion!==1||!parsed.data||typeof parsed.data!=='object'||Array.isArray(parsed.data)) throw new Error('备份文件格式不正确');
+      var required=['wordKnow','wordMetaV1','dailyStatsV1','campus_custom_dictionaries'];
+      for(var i=0;i<required.length;i++){
+        var value=parsed.data[required[i]];
+        if(value!==null && typeof value!=='string') throw new Error('备份数据不完整');
+        if(value){var obj=JSON.parse(value);if(required[i]==='campus_custom_dictionaries'&&!Array.isArray(obj))throw new Error('自定义词库数据无效');if(required[i]!=='campus_custom_dictionaries'&&(!obj||typeof obj!=='object'||Array.isArray(obj)))throw new Error('学习数据格式无效');}
+      }
+    }catch(err){alert('无法恢复：'+(err.message||'文件格式错误'));input.value='';return;}
+    if(!confirm('恢复备份将替换当前设备的学习进度、复习记录、统计和自定义词库。建议先导出当前数据。确定继续吗？')){input.value='';return;}
+    var snapshot={};
+    CAMPUS_BACKUP_KEYS.forEach(function(key){snapshot[key]=localStorage.getItem(key);});
+    try{
+      CAMPUS_BACKUP_KEYS.forEach(function(key){
+        var value=Object.prototype.hasOwnProperty.call(parsed.data,key)?parsed.data[key]:null;
+        if(value===null)localStorage.removeItem(key);else if(typeof value==='string')localStorage.setItem(key,value);
+      });
+      loadCustomDictionaries();
+      activeCustomDictionaryId=localStorage.getItem('campus_active_custom_dictionary')||null;
+      currentUnitId=activeCustomDictionaryId?('custom-'+activeCustomDictionaryId):getCurrentUnit();
+      alert('数据恢复成功！页面即将刷新。');
+      location.reload();
+    }catch(err){
+      console.error(err);
+      try{CAMPUS_BACKUP_KEYS.forEach(function(key){if(snapshot[key]===null)localStorage.removeItem(key);else localStorage.setItem(key,snapshot[key]);});}catch(rollbackErr){console.error(rollbackErr);}
+      alert('恢复失败，已尝试还原恢复前的数据。请检查设备存储空间。');
+      input.value='';
+    }
+  };
+  reader.onerror=function(){alert('读取备份文件失败，请重试。');input.value='';};
+  reader.readAsText(file,'UTF-8');
+}
+
 function switchTab(tabId) {
   var pages = document.querySelectorAll('.page');
   for(var i=0; i<pages.length; i++){ pages[i].classList.remove('active'); }
@@ -1054,6 +1145,7 @@ function switchTab(tabId) {
   for(var j=0; j<navs.length; j++){ navs[j].classList.remove('active'); }
   var targetNav = document.getElementById("nav-" + tabId);
   if(targetNav) targetNav.classList.add('active');
+  else if(tabId === 'practice') document.getElementById('nav-home').classList.add('active');
   
   var bottomNav = document.getElementById('bottom-nav');
   if (tabId === 'study' || tabId === 'result' || tabId === 'mode' || tabId === 'outline') {
@@ -1063,6 +1155,7 @@ function switchTab(tabId) {
   }
 
   if (tabId === 'home') renderHome();
+  if (tabId === 'backup') renderBackupPage();
   if (tabId === 'review') renderReview();
   if (tabId === 'practice') renderPractice();
   if (tabId === 'stats') renderStats();
@@ -1131,6 +1224,7 @@ function renderHome() {
     html+='<div style="font-size:18px;font-weight:bold;margin-bottom:16px;">'+escapeHtml(activeCustomDictionaryId?book.name:('人教版'+bookNameStr+' · '+book.name))+'</div>';
     html+='<div class="progress-nums" style="justify-content:space-around"><div><b>'+book.words.length+'</b><span>总词数</span></div><div><b style="color:#4080ff">'+learnedCount+'</b><span>已学习</span></div><div><b style="color:#22c55e">'+masteredCount+'</b><span>已掌握(3次)</span></div><div><b>'+percent+'%</b><span>掌握率</span></div></div>';
     html+='<button class="big-btn" onclick="startStudy()">'+btnText+'</button></div>';
+    html+='<div class="progress-card" style="margin-top:14px"><h3 style="margin-bottom:8px">学习练习</h3><div style="font-size:13px;color:#8793a5;line-height:1.6;margin-bottom:12px">完成单词学习后，可以通过专项练习巩固记忆。</div><button class="feature-btn" style="width:100%" onclick="switchTab(\'practice\')">进入专项练习</button></div>';
     document.getElementById('home-content').innerHTML=html;
   } catch(err) { console.error(err); }
 }
@@ -1195,7 +1289,8 @@ function beginTestStudy() {
           phonetic: w.phonetic,
           mean: w.mean,
           examples: w.examples,
-          knowCount: currentCount
+          knowCount: currentCount,
+          unit: unitId
         });
       }
     }
@@ -1208,7 +1303,8 @@ function beginTestStudy() {
           phonetic: book.words[j].phonetic,
           mean: book.words[j].mean,
           examples: book.words[j].examples,
-          knowCount: 0
+          knowCount: 0,
+          unit: unitId
         });
       }
     }
@@ -1380,17 +1476,17 @@ function prevWord() {
 
 function handleAction(status) {
   try {
-    var unitId = currentWordObj.unit || getCurrentUnit();
+    var unitId = currentWordObj.unit || currentUnitId || getActiveUnitKey();
     var knowMap = getKnowMap();
     var key = unitId + "|" + currentWordObj.word;
     var metaMap = getWordMeta();
     var meta = metaMap[key] || {wrongCount:0, correctStreak:0, nextReviewAt:0};
 
     if (status === 'know') {
-      currentWordObj.knowCount++; 
+      currentWordObj.knowCount++;
       statKnow++;
     } else {
-      currentWordObj.knowCount = 0; 
+      currentWordObj.knowCount = 0;
       statUnknown++;
     }
 
@@ -1411,28 +1507,35 @@ function handleAction(status) {
       meta.correctStreak = 0;
       meta.nextReviewAt = Date.now() + 10 * 60000;
     }
-    metaMap[key] = meta; saveWordMeta(metaMap); updateDailyStats(status === 'know');
-    
-    if (currentWordObj.knowCount < 3) {
-      var offset = Math.floor(Math.random() * 8) + 3; 
-      var insertPos = studyIndex + offset;
-      
-      if (insertPos > studyQueue.length) {
-        insertPos = studyQueue.length;
+    metaMap[key] = meta;
+    saveWordMeta(metaMap);
+    updateDailyStats(status === 'know');
+
+    // 无论认识或不认识，先清理当前词在后续队列中的重复项
+    for (var q = studyQueue.length - 1; q > studyIndex; q--) {
+      if (studyQueue[q].word === currentWordObj.word &&
+          (studyQueue[q].unit || unitId) === unitId) {
+        studyQueue.splice(q, 1);
       }
-      
+    }
+
+    // 认识：本轮不再重复出现；不认识：稍后重新安排一次
+    if (status !== 'know') {
+      var offset = Math.floor(Math.random() * 8) + 3;
+      var insertPos = Math.min(studyQueue.length, studyIndex + offset);
       studyQueue.splice(insertPos, 0, {
         word: currentWordObj.word,
         phonetic: currentWordObj.phonetic,
         mean: currentWordObj.mean,
+        examples: currentWordObj.examples,
         knowCount: currentWordObj.knowCount,
         unit: unitId
       });
     }
-    
+
     studyIndex++;
     loadWordCard();
-  } catch (err) {}
+  } catch (err) { console.error(err); }
 }
 
 function exitStudy() {
