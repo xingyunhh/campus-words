@@ -1081,19 +1081,39 @@ function renderBackupPage(){
   var input=document.getElementById('backup-file-input');
   if(input) input.value='';
 }
-function exportStudyBackup(){
+async function exportStudyBackup(){
+  var fileName='校园单词_数据备份_'+new Date().toISOString().slice(0,10)+'.json';
   try{
     var payload={app:'campus-words',backupVersion:1,createdAt:new Date().toISOString(),data:{}};
     CAMPUS_BACKUP_KEYS.forEach(function(key){payload.data[key]=localStorage.getItem(key);});
-    var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});
+    var backupText=JSON.stringify(payload,null,2);
+
+    // Android APK：调用原生 SAF 保存窗口。只有原生插件确认写入成功后才提示成功。
+    var nativeBackup=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Backup;
+    if(nativeBackup&&typeof nativeBackup.saveJson==='function'){
+      await nativeBackup.saveJson({fileName:fileName,content:backupText});
+      alert('数据备份已成功保存。');
+      return;
+    }
+
+    // 普通浏览器：保留原有下载能力。
+    var blob=new Blob([backupText],{type:'application/json;charset=utf-8'});
     var url=URL.createObjectURL(blob);
     var a=document.createElement('a');
     a.href=url;
-    a.download='校园单词_数据备份_'+new Date().toISOString().slice(0,10)+'.json';
+    a.download=fileName;
     document.body.appendChild(a);a.click();document.body.removeChild(a);
-    setTimeout(function(){URL.revokeObjectURL(url);},1000);
-    alert('数据备份文件已生成，请确认已保存到手机。');
-  }catch(err){console.error(err);alert('导出失败，请检查设备存储空间后重试。');}
+    setTimeout(function(){URL.revokeObjectURL(url);},3000);
+    alert('已发起备份文件下载。请到浏览器的下载记录中确认文件已保存。');
+  }catch(err){
+    console.error(err);
+    var message=String(err&&err.message||err||'');
+    if(/cancel|cancell|取消/i.test(message)){
+      alert('已取消保存，未生成备份文件。');
+    }else{
+      alert('备份保存失败：'+(message||'请重试。'));
+    }
+  }
 }
 function importStudyBackup(input){
   var file=input&&input.files&&input.files[0];
@@ -1210,8 +1230,9 @@ function renderHome() {
       if(count>=3){masteredCount++;learnedCount++;}else if(count>0)learnedCount++;
     }
     var percent=book.words.length?Math.round(masteredCount/book.words.length*100):0;
-    var remainCount=book.words.length-masteredCount;
-    var btnText=remainCount===0?'全部已掌握，开启复习':'开始学习（剩 '+remainCount+' 词）';
+    // “剩余单词”表示尚未产生学习记录的单词，不等同于尚未掌握的单词。
+    var remainCount=book.words.length-learnedCount;
+    var btnText=remainCount===0?'已学习全部单词，继续巩固':'开始学习（剩 '+remainCount+' 词）';
     var options='<option value="system" '+(!activeCustomDictionaryId?'selected':'')+'>系统词库 · 当前教材</option>';
     customDictionaries.forEach(function(b){options+='<option value="'+escapeHtml(b.id)+'" '+(activeCustomDictionaryId===b.id?'selected':'')+'>'+escapeHtml(b.name)+'（'+b.words.length+'词）</option>';});
     var html='<div class="dictionary-picker"><div class="dictionary-picker-head"><div class="dictionary-picker-icon">📖</div><div><div class="dictionary-picker-title">学习词典</div><div class="dictionary-picker-subtitle">选择本次要学习的单词范围</div></div></div><div class="dictionary-select-wrap"><select id="home-dictionary-select" class="dictionary-select" aria-label="选择学习词典" onchange="changeHomeDictionary(this.value)"><option value="system" '+(!activeCustomDictionaryId?'selected':'')+'>系统词库 · 当前教材</option>';
