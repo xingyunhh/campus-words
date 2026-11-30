@@ -1087,16 +1087,24 @@ async function exportStudyBackup(){
     var payload={app:'campus-words',backupVersion:1,createdAt:new Date().toISOString(),data:{}};
     CAMPUS_BACKUP_KEYS.forEach(function(key){payload.data[key]=localStorage.getItem(key);});
     var backupText=JSON.stringify(payload,null,2);
+    if(!backupText || backupText.length<20) throw new Error('备份内容生成失败');
 
-    // Android APK：调用原生 SAF 保存窗口。只有原生插件确认写入成功后才提示成功。
-    var nativeBackup=window.Capacitor&&window.Capacitor.Plugins&&window.Capacitor.Plugins.Backup;
+    // Capacitor 原生保存：只有收到原生写入完成且字节数大于 0 才报告成功。
+    var capacitor=window.Capacitor;
+    var nativeBackup=capacitor&&capacitor.Plugins&&capacitor.Plugins.Backup;
     if(nativeBackup&&typeof nativeBackup.saveJson==='function'){
-      await nativeBackup.saveJson({fileName:fileName,content:backupText});
-      alert('数据备份已成功保存。');
+      var saved=await nativeBackup.saveJson({fileName:fileName,content:backupText});
+      if(!saved || !saved.bytesWritten || saved.bytesWritten<=0){
+        throw new Error('系统没有确认文件内容写入，请重试');
+      }
+      alert('数据备份已保存（'+saved.bytesWritten+' 字节）。');
       return;
     }
 
-    // 普通浏览器：保留原有下载能力。
+    // 普通浏览器下载方式。Android APK 若未连接原生插件则明确提示，不再误把系统空文件当成功。
+    if(capacitor&&capacitor.isNativePlatform&&capacitor.isNativePlatform()){
+      throw new Error('安卓备份组件未正确加载，请勿保存空文件。');
+    }
     var blob=new Blob([backupText],{type:'application/json;charset=utf-8'});
     var url=URL.createObjectURL(blob);
     var a=document.createElement('a');
@@ -1104,15 +1112,10 @@ async function exportStudyBackup(){
     a.download=fileName;
     document.body.appendChild(a);a.click();document.body.removeChild(a);
     setTimeout(function(){URL.revokeObjectURL(url);},3000);
-    alert('已发起备份文件下载。请到浏览器的下载记录中确认文件已保存。');
+    alert('已发起备份文件下载。请到下载记录中确认文件已保存。');
   }catch(err){
     console.error(err);
-    var message=String(err&&err.message||err||'');
-    if(/cancel|cancell|取消/i.test(message)){
-      alert('已取消保存，未生成备份文件。');
-    }else{
-      alert('备份保存失败：'+(message||'请重试。'));
-    }
+    alert('导出失败：'+(err&&err.message?err.message:'未知错误')+'。当前学习数据没有被修改。');
   }
 }
 function importStudyBackup(input){
