@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8" />
-<meta name="theme-color" content="#4080ff" />
+<meta name="theme-color" content="#4d8bf5" />
 <link rel="manifest" href="manifest.webmanifest" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <title>校园单词</title>
@@ -181,21 +181,96 @@ html, body { height: 100%; overflow: hidden; background: #f7f8fa; color: #222; }
 .outline-word-phonetic{font-size:12px;color:#9aa5b3}
 .outline-word-mean{font-size:13px;color:#657386;line-height:1.55;margin-top:6px;white-space:pre-line}
 
+
+/* 每日复习首页：清爽、留白、任务卡片式布局 */
+#page-home{padding:22px 18px 86px;background:#f5f6f8}
+.review-greeting{display:flex;align-items:flex-start;justify-content:space-between;margin:5px 2px 22px}
+.review-greeting h1{font-size:25px;letter-spacing:-.5px;color:#20242b;font-weight:760}
+.review-greeting p{font-size:13px;color:#9299a5;margin-top:7px}
+.review-settings{width:38px;height:38px;border:0;border-radius:50%;background:#fff;color:#707987;font-size:19px;box-shadow:0 2px 10px rgba(20,30,50,.05)}
+.review-main-card{background:#fff;border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 5px 22px rgba(32,45,65,.045)}
+.review-card-top{display:flex;align-items:center;justify-content:space-between}
+.review-eyebrow{font-size:12px;color:#929aa7;letter-spacing:.4px}
+.review-book-name{font-size:16px;font-weight:700;color:#252b35;margin-top:6px}
+.review-change{font-size:12px;color:#527fe8;background:#f0f4ff;border-radius:20px;padding:7px 11px}
+.review-task-row{display:flex;align-items:center;justify-content:space-around;margin:24px 0 20px}
+.review-task{text-align:center;flex:1}
+.review-task b{display:block;font-size:29px;line-height:1.2;color:#252b35;font-weight:750;font-variant-numeric:tabular-nums}
+.review-task span{display:block;font-size:12px;color:#969eaa;margin-top:7px}
+.review-task + .review-task{border-left:1px solid #edf0f4}
+.review-primary{width:100%;height:50px;border:0;border-radius:15px;background:#4778e8;color:white;font-size:16px;font-weight:700;box-shadow:0 5px 13px rgba(71,120,232,.18)}
+.review-primary:active{transform:scale(.985)}
+.review-secondary-row{display:flex;gap:10px;margin-top:11px}
+.review-secondary{flex:1;border:1px solid #e9edf3;border-radius:13px;background:#fff;color:#4d596b;padding:12px 8px;font-size:13px;font-weight:650}
+.review-section-title{font-size:16px;font-weight:750;color:#2a303a;margin:22px 2px 12px}
+.review-progress-head{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:#626d7c}
+.review-progress-head strong{font-size:14px;color:#4778e8}
+.review-progress-track{height:8px;background:#eef0f4;border-radius:20px;overflow:hidden;margin-top:12px}
+.review-progress-fill{height:100%;background:linear-gradient(90deg,#6e96f3,#4778e8);border-radius:20px}
+.review-tip{display:flex;gap:12px;align-items:center;background:#fff;border-radius:17px;padding:15px;margin-top:14px}
+.review-tip-icon{width:38px;height:38px;display:grid;place-items:center;border-radius:12px;background:#f0f4ff;color:#547ee2;font-size:19px;flex-shrink:0}
+.review-tip strong{font-size:13px;color:#3b4655}
+.review-tip p{font-size:12px;line-height:1.5;color:#929aa7;margin-top:4px}
+.review-today-line{font-size:12px;color:#9aa2ae;margin:0 2px 10px}
+@media(min-width:600px){#page-home{max-width:560px;margin:0 auto;width:100%}}
+
+
+/* 沉浸式复习卡片首页：以参考界面的单词卡为主界面 */
+#page-home.card-home-page{padding:0 0 60px!important;overflow:hidden;background:#fff;display:none;flex-direction:column;min-height:0}
+#page-home.card-home-page.active{display:flex}
+.card-study-header{height:54px;flex:0 0 54px;padding:8px 16px;background:#fff;border-bottom:0;gap:10px}
+.card-study-header .exit-btn{font-size:32px;line-height:1;color:#666;background:none;border:0;width:30px}
+.card-study-header .progress-bar-bg{height:3px;background:#e9edf4;margin:0 5px}
+.card-study-header .progress-bar-fill{background:#4d8bf5}
+.card-study-header #study-count{font-size:12px;color:#666;white-space:nowrap}
+.card-more{border:0;background:transparent;color:#4d8bf5;font-size:22px;padding:2px 5px}
+.card-study-main{flex:1;min-height:0;padding:0 18px;background:#fff;overflow-y:auto;align-items:center}
+.card-word-top{flex:0 0 auto;min-height:148px;justify-content:center;padding:18px 8px 22px;background:#4d8bf5;margin:0 -18px;width:calc(100% + 36px)}
+.card-word-top .word-text{font-size:42px!important;font-weight:500;color:#fff;margin:0 0 14px;letter-spacing:0}
+.card-word-top .word-phonetic-box{background:rgba(255,255,255,.22);color:#fff;border-radius:9px;padding:5px 12px;font-size:15px}
+.card-study-main .hint-area{margin:auto 0;text-align:center;pointer-events:none;padding:20px 0 16vh}
+.card-study-main .hint-area p{font-size:18px;color:#999;margin-bottom:8px}
+.card-study-main .hint-area .sub-hint{font-size:14px;color:#aaa}
+.card-study-main .mean-area{margin:24px auto 90px;max-width:540px;font-size:19px}
+.card-action-area{position:fixed;bottom:60px;left:0;padding:12px 14px 14px;background:#fff;border-top:1px solid #f0f0f0;z-index:90}
+.card-action-area .action-btn{padding:14px 8px;border-radius:13px;font-size:15px}
+.card-action-area .btn-prev{flex:.8}
+.card-action-area .btn-forget{background:#fee2e2;color:#ef4444}
+.card-action-area .btn-know{background:#dcfce7;color:#22c55e}
+#page-home.card-home-page .bottom-nav{display:flex}
+@media(min-width:600px){#page-home.card-home-page{max-width:560px;margin:0 auto}}
+
 </style>
 </head>
 <body>
 <div id="error-box"></div>
 <div id="app">
 
-  <div id="page-home" class="page active">
-    <div class="header-title">
-      <span>今日学习</span>
-      <div style="display:flex;align-items:center;gap:14px">
-        <span style="font-size:14px;color:#4080ff;cursor:pointer;" onclick="switchTab('library')">切换词库</span>
-        <button type="button" aria-label="数据备份" title="数据备份" onclick="switchTab('backup')" style="border:0;background:#eef3ff;color:#4080ff;border-radius:12px;width:38px;height:38px;font-size:21px;cursor:pointer">⚙</button>
+  <div id="page-home" class="page active card-home-page">
+    <div class="study-header card-study-header">
+      <button class="exit-btn" onclick="switchTab('library')" aria-label="返回词典">‹</button>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="study-progress"></div></div>
+      <div id="study-count">0/0</div>
+      <button class="card-more" onclick="speakWord(currentWordObj && currentWordObj.word)" aria-label="播放发音">♫</button>
+    </div>
+    <div class="study-main card-study-main" id="study-main" onclick="toggleCard()">
+      <div class="word-top-area card-word-top">
+        <div class="word-text" id="word-text">word</div>
+        <div class="word-phonetic-box" id="phonetic-box" style="display:none;">
+          <span id="word-phonetic"></span><span class="speaker-icon">🔊</span>
+        </div>
+      </div>
+      <div class="mean-area" id="mean-area" style="display:none;"></div>
+      <div class="hint-area" id="hint-area">
+        <p>请回忆单词发音和释义</p>
+        <p class="sub-hint">点击屏幕显示答案</p>
       </div>
     </div>
-    <div id="home-content"></div>
+    <div class="action-area card-action-area" id="action-area">
+      <button class="action-btn btn-prev" id="btn-prev" onclick="prevWord()">上一个</button>
+      <button class="action-btn btn-forget" onclick="handleAction('unknown')">不认识</button>
+      <button class="action-btn btn-know" onclick="handleAction('know')">认识</button>
+    </div>
   </div>
 
   <!-- 词库页（多层结构） -->
@@ -326,36 +401,7 @@ html, body { height: 100%; overflow: hidden; background: #f7f8fa; color: #222; }
     <div class="inner-back" onclick="switchTab('mode')">← 返回学习方式</div>
     <div id="outline-content"></div>
   </div>
-  <div id="page-study" class="page">
-    <div class="study-header">
-      <div class="exit-btn" onclick="exitStudy()">✕</div>
-      <div class="progress-bar-bg"><div class="progress-bar-fill" id="study-progress"></div></div>
-      <div id="study-count">0/0</div>
-    </div>
-    
-    <div class="study-main" id="study-main" onclick="toggleCard()">
-      <div class="word-top-area">
-        <div class="word-text" id="word-text">word</div>
-        <div class="word-phonetic-box" id="phonetic-box" style="display: none;">
-          <span id="word-phonetic"></span>
-          <span class="speaker-icon">🔊</span>
-        </div>
-      </div>
-      
-      <div class="mean-area" id="mean-area" style="display: none;"></div>
 
-      <div class="hint-area" id="hint-area">
-        <p>请回忆单词释义</p>
-        <p class="sub-hint">点击屏幕显示答案</p>
-      </div>
-    </div>
-
-    <div class="action-area" id="action-area">
-      <button class="action-btn btn-prev" id="btn-prev" onclick="prevWord()">上一个</button>
-      <button class="action-btn btn-forget" onclick="handleAction('unknown')">不认识</button>
-      <button class="action-btn btn-know" onclick="handleAction('know')">认识</button>
-    </div>
-  </div>
 
   <div id="page-result" class="page">
     <div class="result-box">
@@ -382,7 +428,7 @@ html, body { height: 100%; overflow: hidden; background: #f7f8fa; color: #222; }
 
   <div id="page-backup" class="page">
     <div class="inner-back" onclick="switchTab('home')">← 返回学习</div>
-    <div class="header-title">数据备份</div>
+    <div class="header-title">我的</div>
     <div class="feature-card">
       <div class="feature-title">保护你的学习数据</div>
       <div class="feature-muted" style="line-height:1.7;margin:8px 0 16px">备份包含学习进度、复习记录、每日统计、自定义词库和当前词库选择。建议定期导出，并将文件保存到安全的位置。</div>
@@ -406,10 +452,10 @@ html, body { height: 100%; overflow: hidden; background: #f7f8fa; color: #222; }
   </div>
 
   <div class="bottom-nav" id="bottom-nav">
-    <div class="nav-item active" id="nav-home" onclick="switchTab('home')"><div class="nav-icon">📖</div>学习</div>
-    <div class="nav-item" id="nav-library" onclick="switchTab('library')"><div class="nav-icon">📚</div>词库</div>
-    <div class="nav-item" id="nav-review" onclick="switchTab('review')"><div class="nav-icon">🔁</div>复习</div>
-    <div class="nav-item" id="nav-stats" onclick="switchTab('stats')"><div class="nav-icon">📊</div>统计</div>
+    <div class="nav-item active" id="nav-home" onclick="switchTab('home')"><div class="nav-icon">◷</div>复习</div>
+    <div class="nav-item" id="nav-library" onclick="switchTab('library')"><div class="nav-icon">▤</div>词典</div>
+    <div class="nav-item" id="nav-stats" onclick="switchTab('stats')"><div class="nav-icon">▥</div>统计</div>
+    <div class="nav-item" id="nav-backup" onclick="switchTab('backup')"><div class="nav-icon">☻</div>我的</div>
   </div>
 
 </div>
@@ -892,7 +938,15 @@ function getKnowMap() {
 }
 
 function saveKnowMap(map) {
-  try { localStorage.setItem("wordKnow", JSON.stringify(map)); } catch (e) {}
+  try {
+    var value = JSON.stringify(map);
+    localStorage.setItem("wordKnow", value);
+    return localStorage.getItem("wordKnow") === value;
+  } catch (e) {
+    console.error('保存学习进度失败', e);
+    alert('学习进度保存失败：设备存储可能已满。请先导出备份并清理空间。');
+    return false;
+  }
 }
 
 function getCurrentUnit() {
@@ -909,25 +963,33 @@ function setCurrentUnit(id) {
 
 function resetCurrentUnit() {
   if(!confirm("确定要清空当前单元的【所有学习记录】吗？该操作不可撤销。")) return;
-  var unitId = getCurrentUnit();
+  var unitId = getActiveUnitKey();
+  var prefix = unitId + "|";
   var knowMap = getKnowMap();
   for(var key in knowMap) {
-    if(key.indexOf(unitId + "|") === 0) { delete knowMap[key]; }
+    if(key.indexOf(prefix) === 0) { delete knowMap[key]; }
   }
   saveKnowMap(knowMap);
+  var metaMap = getWordMeta();
+  for(var mk in metaMap) {
+    if(mk.indexOf(prefix) === 0) { delete metaMap[mk]; }
+  }
+  saveWordMeta(metaMap);
   renderHome();
 }
 
 
 // --- 第一版升级：复习计划、错词本与统计 ---
-function getWordMeta(){try{return JSON.parse(localStorage.getItem('wordMetaV1')||'{}')}catch(e){return {}}}
-function saveWordMeta(v){try{localStorage.setItem('wordMetaV1',JSON.stringify(v))}catch(e){}}
-function getDailyStats(){try{return JSON.parse(localStorage.getItem('dailyStatsV1')||'{}')}catch(e){return {}}}
-function saveDailyStats(v){try{localStorage.setItem('dailyStatsV1',JSON.stringify(v))}catch(e){}}
+function getWordMeta(){try{var v=JSON.parse(localStorage.getItem('wordMetaV1')||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return {}}}
+function saveWordMeta(v){try{var raw=JSON.stringify(v);localStorage.setItem('wordMetaV1',raw);return localStorage.getItem('wordMetaV1')===raw}catch(e){console.error('保存复习记录失败',e);alert('复习记录保存失败，请检查设备存储空间。');return false}}
+function getDailyStats(){try{var v=JSON.parse(localStorage.getItem('dailyStatsV1')||'{}');return v&&typeof v==='object'&&!Array.isArray(v)?v:{}}catch(e){return {}}}
+function saveDailyStats(v){try{var raw=JSON.stringify(v);localStorage.setItem('dailyStatsV1',raw);return localStorage.getItem('dailyStatsV1')===raw}catch(e){console.error('保存每日统计失败',e);alert('每日统计保存失败，请检查设备存储空间。');return false}}
 function todayKey(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
-function updateDailyStats(known){var all=getDailyStats(),k=todayKey();if(!all[k])all[k]={answers:0,correct:0};all[k].answers++;if(known)all[k].correct++;saveDailyStats(all)}
+function updateDailyStats(known){var all=getDailyStats(),k=todayKey();if(!all[k]||typeof all[k]!=='object')all[k]={answers:0,correct:0};all[k].answers=Math.max(0,Number(all[k].answers)||0)+1;if(known)all[k].correct=Math.max(0,Number(all[k].correct)||0)+1;saveDailyStats(all)}
+// 以 wordKnow 为历史学习记录的权威来源。旧版本没有完整的每日答题日志，不能伪造历史日期。
+function getUnitProgress(unitId, words){var map=getKnowMap(),learned=0,total=(words||[]).length; (words||[]).forEach(function(w){if(Object.prototype.hasOwnProperty.call(map,unitId+'|'+w.word))learned++;});return {learned:learned,total:total,percent:total?Math.round(learned/total*100):0};}
 function escapeHtml(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function allWords(){var out=[];for(var unit in wordData){wordData[unit].words.forEach(function(w){out.push({unit:unit,unitName:wordData[unit].name,word:w.word,phonetic:w.phonetic,mean:w.mean})})}return out}
+function allWords(){var out=[];for(var unit in wordData){wordData[unit].words.forEach(function(w){out.push({unit:unit,unitName:wordData[unit].name,word:w.word,phonetic:w.phonetic,mean:w.mean})})}loadCustomDictionaries();customDictionaries.forEach(function(b){(b.words||[]).forEach(function(w){out.push({unit:'custom-'+b.id,unitName:b.name,word:w.word,phonetic:w.phonetic,mean:w.mean})})});return out}
 function getDueAndWrong(){var meta=getWordMeta(),now=Date.now(),due=[],wrong=[];allWords().forEach(function(w){var m=meta[w.unit+'|'+w.word];if(m){if((m.wrongCount||0)>0)wrong.push(Object.assign({},w,{wrongCount:m.wrongCount}));if(m.nextReviewAt&&m.nextReviewAt<=now)due.push(w)}});return {due:due,wrong:wrong}}
 function renderReview(){var d=getDueAndWrong(),html='';html+='<div class="feature-card"><div class="feature-title">今日待复习</div><div style="font-size:34px;font-weight:750;color:#4080ff">'+d.due.length+'</div><div class="feature-muted">到期单词会根据你的答题表现安排下一次复习。</div><div class="feature-row" style="margin-top:14px"><button class="feature-btn" onclick="startDueReview()" '+(d.due.length?'':'disabled style="opacity:.45"')+'>开始复习</button><button class="feature-btn secondary" onclick="startWrongReview()" '+(d.wrong.length?'':'disabled style="opacity:.45"')+'>复习错词</button></div></div>';
 html+='<div class="feature-card"><div class="feature-title">错词本 · '+d.wrong.length+' 个</div>';
@@ -937,8 +999,33 @@ html+='</div><div class="feature-muted">复习记录保存在当前设备。完�
 function startDueReview(){var d=getDueAndWrong().due;startCustomReview(d)}
 function startWrongReview(){var d=getDueAndWrong().wrong;startCustomReview(d)}
 function startCustomReview(words){if(!words.length)return;studyQueue=words.map(function(w){return {word:w.word,phonetic:w.phonetic,mean:w.mean,examples:w.examples,knowCount:0,unit:w.unit}});studyIndex=0;statKnow=0;statUnknown=0;initialTargetTotal=studyQueue.length;isReviewMode=true;switchTab('study');loadWordCard()}
-function renderStats(){var days=getDailyStats(),keys=Object.keys(days).sort(),total=0,correct=0,active=0,streak=0;keys.forEach(function(k){total+=days[k].answers||0;correct+=days[k].correct||0;if((days[k].answers||0)>0)active++});var cursor=new Date();for(var i=0;i<365;i++){var k=cursor.getFullYear()+'-'+String(cursor.getMonth()+1).padStart(2,'0')+'-'+String(cursor.getDate()).padStart(2,'0');if(days[k]&&(days[k].answers||0)>0){streak++;cursor.setDate(cursor.getDate()-1)}else{if(i===0){cursor.setDate(cursor.getDate()-1);continue}break}}var mastered=0,learned=0,km=getKnowMap();Object.keys(wordData).forEach(function(u){wordData[u].words.forEach(function(w){var n=km[u+'|'+w.word]||0;if(n>0)learned++;if(n>=3)mastered++})});var rate=total?Math.round(correct/total*100):0;var html='<div class="feature-card"><div class="feature-title">学习概览</div><div class="stat-grid"><div class="stat-tile"><b>'+total+'</b><span>累计答题次数</span></div><div class="stat-tile"><b>'+rate+'%</b><span>答题正确率</span></div><div class="stat-tile"><b>'+active+'</b><span>有学习记录的天数</span></div><div class="stat-tile"><b>'+streak+'</b><span>连续学习天数</span></div><div class="stat-tile"><b>'+learned+'</b><span>有学习记录的单词</span></div><div class="stat-tile"><b>'+mastered+'</b><span>已掌握单词（累计）</span></div></div></div><div class="feature-card"><div class="feature-title">最近 7 天</div>';
-for(var j=6;j>=0;j--){var dt=new Date();dt.setDate(dt.getDate()-j);var key=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'),v=days[key]||{answers:0,correct:0};html+='<div class="word-row"><div><b>'+key.slice(5)+'</b><small>答题 '+(v.answers||0)+' 次</small></div><span class="feature-muted">正确 '+(v.correct||0)+'</span></div>'}html+='</div><div class="feature-muted">统计为本设备本地累计数据；尚未包含其他设备或其他同学的数据。</div>';document.getElementById('stats-content').innerHTML=html}
+function renderStats(){
+  var days=getDailyStats(),keys=Object.keys(days).sort(),total=0,correct=0,active=0,streak=0;
+  keys.forEach(function(k){var d=days[k]||{};total+=Number(d.answers)||0;correct+=Number(d.correct)||0;if((Number(d.answers)||0)>0)active++;});
+  var cursor=new Date();
+  for(var i=0;i<365;i++){
+    var k=cursor.getFullYear()+'-'+String(cursor.getMonth()+1).padStart(2,'0')+'-'+String(cursor.getDate()).padStart(2,'0');
+    if(days[k]&&(Number(days[k].answers)||0)>0){streak++;cursor.setDate(cursor.getDate()-1);}
+    else{if(i===0){cursor.setDate(cursor.getDate()-1);continue;}break;}
+  }
+  var km=getKnowMap(),learned=0,mastered=0;
+  Object.keys(wordData).forEach(function(u){wordData[u].words.forEach(function(w){var key=u+'|'+w.word;if(Object.prototype.hasOwnProperty.call(km,key)){learned++;if(Number(km[key])>=3)mastered++;}});});
+  loadCustomDictionaries();
+  customDictionaries.forEach(function(b){(b.words||[]).forEach(function(w){var key='custom-'+b.id+'|'+w.word;if(Object.prototype.hasOwnProperty.call(km,key)){learned++;if(Number(km[key])>=3)mastered++;}});});
+  var rate=total?Math.round(correct/total*100):0;
+  var html='<div class="feature-card"><div class="feature-title">学习概览</div><div class="stat-grid">'+
+    '<div class="stat-tile"><b>'+total+'</b><span>本版本累计答题次数</span></div>'+
+    '<div class="stat-tile"><b>'+rate+'%</b><span>答题正确率（本版本）</span></div>'+
+    '<div class="stat-tile"><b>'+active+'</b><span>有答题记录的天数</span></div>'+
+    '<div class="stat-tile"><b>'+streak+'</b><span>连续答题天数</span></div>'+
+    '<div class="stat-tile"><b>'+learned+'</b><span>有历史学习记录的单词</span></div>'+
+    '<div class="stat-tile"><b>'+mastered+'</b><span>已掌握单词</span></div></div></div>';
+  if(total===0&&learned>0)html+='<div class="feature-card"><div class="feature-muted">已识别到你以前保存的 '+learned+' 个单词学习记录。旧版本没有完整保存每日答题日志，因此历史答题次数、学习天数和正确率无法准确还原；这些数据将从本版本开始累计，不会用估算值冒充真实记录。</div></div>';
+  html+='<div class="feature-card"><div class="feature-title">最近 7 天</div>';
+  for(var j=6;j>=0;j--){var dt=new Date();dt.setDate(dt.getDate()-j);var key=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0'),v=days[key]||{answers:0,correct:0};html+='<div class="word-row"><div><b>'+key.slice(5)+'</b><small>答题 '+(Number(v.answers)||0)+' 次</small></div><span class="feature-muted">正确 '+(Number(v.correct)||0)+'</span></div>';}
+  html+='</div><div class="feature-muted">学习单词数来自本设备保存的掌握记录；每日答题统计从本版本记录开始累计。</div>';
+  document.getElementById('stats-content').innerHTML=html;
+}
 var practiceMode='en-zh',practiceItems=[],practiceIndex=0,practiceCorrect=0,practiceAnswered=false;
 function renderPractice(){var html='<div class="feature-card"><div class="feature-title">选择练习模式</div><div class="mode-card '+(practiceMode==='en-zh'?'selected':'')+'" onclick="choosePractice(\'en-zh\')"><div><b>看英文选中文</b><div class="feature-muted">认识单词释义</div></div><span>›</span></div><div class="mode-card '+(practiceMode==='zh-en'?'selected':'')+'" onclick="choosePractice(\'zh-en\')"><div><b>看中文选英文</b><div class="feature-muted">训练主动回忆</div></div><span>›</span></div><div class="mode-card '+(practiceMode==='spelling'?'selected':'')+'" onclick="choosePractice(\'spelling\')"><div><b>英文拼写</b><div class="feature-muted">根据中文释义拼写单词</div></div><span>›</span></div><button class="feature-btn" style="width:100%;margin-top:12px" onclick="startPractice()">开始本单元练习</button></div><div class="feature-muted">练习范围：当前选择的教材单元。每轮最多 10 题。</div>';document.getElementById('practice-content').innerHTML=html}
 function choosePractice(m){practiceMode=m;renderPractice()}
@@ -947,7 +1034,16 @@ function renderPracticeQuestion(){if(practiceIndex>=practiceItems.length){docume
 if(practiceMode==='spelling'){html+='<input id="spelling-answer" class="practice-input" placeholder="输入英文拼写" autocomplete="off" autocapitalize="none"><button class="feature-btn" style="width:100%" onclick="submitSpelling()">提交答案</button>'}
 else{var opts=[w];var pool=getActiveStudyBook().words.filter(function(x){return x.word!==w.word});pool.sort(function(){return Math.random()-.5});opts=opts.concat(pool.slice(0,3));opts.sort(function(){return Math.random()-.5});opts.forEach(function(o,i){var val=practiceMode==='en-zh'?o.mean:o.word;html+='<button class="practice-option" onclick="answerPractice('+i+')" id="practice-opt-'+i+'">'+String.fromCharCode(65+i)+'. '+escapeHtml(val)+'</button>'});window._practiceOptions=opts}
 html+='<div id="practice-feedback" class="feature-muted" style="margin-top:12px"></div><button id="practice-next" class="feature-btn" style="width:100%;margin-top:12px;display:none" onclick="nextPractice()">下一题</button></div>';document.getElementById('practice-content').innerHTML=html;practiceAnswered=false}
-function markPractice(ok){practiceAnswered=true;var w=practiceItems[practiceIndex],key=getActiveUnitKey()+'|'+w.word,meta=getWordMeta(),m=meta[key]||{wrongCount:0,correctStreak:0,nextReviewAt:0};if(ok){practiceCorrect++;m.correctStreak=(m.correctStreak||0)+1;if(m.wrongCount>0)m.wrongCount=Math.max(0,m.wrongCount-1);var gap=[1,3,7,14,30][Math.min(m.correctStreak-1,4)];m.nextReviewAt=Date.now()+gap*86400000}else{m.wrongCount=(m.wrongCount||0)+1;m.correctStreak=0;m.nextReviewAt=Date.now()+10*60000}meta[key]=m;saveWordMeta(meta);updateDailyStats(ok);var fb=document.getElementById('practice-feedback');if(fb)fb.innerHTML=ok?'<span style="color:#15945b">回答正确！</span>':'<span style="color:#d44">回答错误。</span> 正确答案：'+escapeHtml(w.word)+' · '+escapeHtml(w.mean);var nx=document.getElementById('practice-next');if(nx)nx.style.display='block';}
+function markPractice(ok){
+  practiceAnswered=true;
+  var w=practiceItems[practiceIndex],unit=getActiveUnitKey(),key=unit+'|'+w.word,meta=getWordMeta(),m=meta[key]||{wrongCount:0,correctStreak:0,nextReviewAt:0};
+  var know=getKnowMap();if(!Object.prototype.hasOwnProperty.call(know,key))know[key]=0;saveKnowMap(know);
+  if(ok){practiceCorrect++;m.correctStreak=(m.correctStreak||0)+1;if(m.wrongCount>0)m.wrongCount=Math.max(0,m.wrongCount-1);var gap=[1,3,7,14,30][Math.min(m.correctStreak-1,4)];m.nextReviewAt=Date.now()+gap*86400000;}
+  else{m.wrongCount=(m.wrongCount||0)+1;m.correctStreak=0;m.nextReviewAt=Date.now()+10*60000;}
+  meta[key]=m;saveWordMeta(meta);updateDailyStats(ok);
+  var fb=document.getElementById('practice-feedback');if(fb)fb.innerHTML=ok?'<span style="color:#15945b">回答正确！</span>':'<span style="color:#d44">回答错误。</span> 正确答案：'+escapeHtml(w.word)+' · '+escapeHtml(w.mean);
+  var nx=document.getElementById('practice-next');if(nx)nx.style.display='block';
+}
 function answerPractice(i){if(practiceAnswered)return;var w=practiceItems[practiceIndex],o=window._practiceOptions||[],ok=o[i]&&o[i].word===w.word;var btn=document.getElementById('practice-opt-'+i);if(btn)btn.classList.add(ok?'correct':'wrong');o.forEach(function(x,j){if(x.word===w.word){var el=document.getElementById('practice-opt-'+j);if(el)el.classList.add('correct')}});markPractice(ok)}
 function submitSpelling(){if(practiceAnswered)return;var v=(document.getElementById('spelling-answer').value||'').trim().toLowerCase(),w=practiceItems[practiceIndex];markPractice(v===w.word.toLowerCase())}
 function nextPractice(){practiceIndex++;renderPracticeQuestion()}
@@ -1075,7 +1171,8 @@ var CAMPUS_BACKUP_KEYS = [
   'dailyStatsV1',
   'campus_custom_dictionaries',
   'campus_active_custom_dictionary',
-  'currentUnit'
+  'currentUnit',
+  'wordPhoneticV1'
 ];
 function renderBackupPage(){
   var input=document.getElementById('backup-file-input');
@@ -1159,6 +1256,8 @@ function importStudyBackup(input){
 }
 
 function switchTab(tabId) {
+  var requestedTab = tabId;
+  if (tabId === 'study') tabId = 'home';
   var pages = document.querySelectorAll('.page');
   for(var i=0; i<pages.length; i++){ pages[i].classList.remove('active'); }
   var targetPage = document.getElementById("page-" + tabId);
@@ -1166,18 +1265,18 @@ function switchTab(tabId) {
   
   var navs = document.querySelectorAll('.nav-item');
   for(var j=0; j<navs.length; j++){ navs[j].classList.remove('active'); }
-  var targetNav = document.getElementById("nav-" + tabId);
+  var targetNav = document.getElementById("nav-" + (tabId === 'backup' ? 'backup' : tabId));
   if(targetNav) targetNav.classList.add('active');
   else if(tabId === 'practice') document.getElementById('nav-home').classList.add('active');
   
   var bottomNav = document.getElementById('bottom-nav');
-  if (tabId === 'study' || tabId === 'result' || tabId === 'mode' || tabId === 'outline') {
+  if (tabId === 'result' || tabId === 'mode' || tabId === 'outline') {
     bottomNav.style.display = 'none';
   } else {
     bottomNav.style.display = 'flex';
   }
 
-  if (tabId === 'home') renderHome();
+  if (tabId === 'home' && requestedTab === 'home') renderHome();
   if (tabId === 'backup') renderBackupPage();
   if (tabId === 'review') renderReview();
   if (tabId === 'practice') renderPractice();
@@ -1224,33 +1323,40 @@ function renderHome() {
     var savedCustom = localStorage.getItem('campus_active_custom_dictionary') || '';
     if (activeCustomDictionaryId && !customDictionaries.some(function(x){return x.id===activeCustomDictionaryId;})) activeCustomDictionaryId=null;
     if (!activeCustomDictionaryId && savedCustom && customDictionaries.some(function(x){return x.id===savedCustom;})) activeCustomDictionaryId=savedCustom;
-    currentUnitId = activeCustomDictionaryId ? ('custom-'+activeCustomDictionaryId) : getCurrentUnit();
+    currentUnitId = getActiveUnitKey();
     var book = getActiveStudyBook();
-    if(!book) return;
-    var knowMap = getKnowMap(), masteredCount=0, learnedCount=0;
-    for(var i=0;i<book.words.length;i++){
-      var count=knowMap[currentUnitId+'|'+book.words[i].word]||0;
-      if(count>=3){masteredCount++;learnedCount++;}else if(count>0)learnedCount++;
+    if(!book || !book.words || !book.words.length) return;
+
+    var due = getDueAndWrong().due || [];
+    var knowMap = getKnowMap();
+    var queue = [];
+    if (due.length) {
+      queue = due.map(function(w){return {word:w.word,phonetic:w.phonetic,mean:w.mean,examples:w.examples,knowCount:0,unit:w.unit||currentUnitId};});
+      isReviewMode = true;
+    } else {
+      book.words.forEach(function(w){
+        var count=knowMap[currentUnitId+'|'+w.word]||0;
+        if(count<3) queue.push({word:w.word,phonetic:w.phonetic,mean:w.mean,examples:w.examples,knowCount:count,unit:currentUnitId});
+      });
+      isReviewMode = false;
+      if(!queue.length){
+        queue=book.words.map(function(w){return {word:w.word,phonetic:w.phonetic,mean:w.mean,examples:w.examples,knowCount:0,unit:currentUnitId};});
+        isReviewMode=true;
+      }
     }
-    var percent=book.words.length?Math.round(masteredCount/book.words.length*100):0;
-    // “剩余单词”表示尚未产生学习记录的单词，不等同于尚未掌握的单词。
-    var remainCount=book.words.length-learnedCount;
-    var btnText=remainCount===0?'已学习全部单词，继续巩固':'开始学习（剩 '+remainCount+' 词）';
-    var options='<option value="system" '+(!activeCustomDictionaryId?'selected':'')+'>系统词库 · 当前教材</option>';
-    customDictionaries.forEach(function(b){options+='<option value="'+escapeHtml(b.id)+'" '+(activeCustomDictionaryId===b.id?'selected':'')+'>'+escapeHtml(b.name)+'（'+b.words.length+'词）</option>';});
-    var html='<div class="dictionary-picker"><div class="dictionary-picker-head"><div class="dictionary-picker-icon">📖</div><div><div class="dictionary-picker-title">学习词典</div><div class="dictionary-picker-subtitle">选择本次要学习的单词范围</div></div></div><div class="dictionary-select-wrap"><select id="home-dictionary-select" class="dictionary-select" aria-label="选择学习词典" onchange="changeHomeDictionary(this.value)"><option value="system" '+(!activeCustomDictionaryId?'selected':'')+'>系统词库 · 当前教材</option>';
-    customDictionaries.forEach(function(b){html+='<option value="'+escapeHtml(b.id)+'" '+(activeCustomDictionaryId===b.id?'selected':'')+'>'+escapeHtml(b.name)+' · '+b.words.length+' 词</option>';});
-    html+='</select><span class="dictionary-select-arrow">⌄</span></div><div class="dictionary-picker-tip"><span>✦</span> 可随时切换系统词库或自己导入的词典</div></div>';
-    var prefix=currentUnitId.split('-u')[0];
-    var bookNameMap={"book-comp1":"必修一","book-comp2":"必修二","book-comp3":"必修三","book-sel2":"选择性必修二","book-sel3":"选择性必修三","book-sel1":"选择性必修一","book-sel4":"选择性必修四"};
-    var bookNameStr=activeCustomDictionaryId?'我的词库':(bookNameMap[prefix]||'高中英语');
-    html+='<div class="progress-card"><h3><span>当前学习词典</span><span class="reset-btn" onclick="resetCurrentUnit()">重置进度</span></h3>';
-    html+='<div style="font-size:18px;font-weight:bold;margin-bottom:16px;">'+escapeHtml(activeCustomDictionaryId?book.name:('人教版'+bookNameStr+' · '+book.name))+'</div>';
-    html+='<div class="progress-nums" style="justify-content:space-around"><div><b>'+book.words.length+'</b><span>总词数</span></div><div><b style="color:#4080ff">'+learnedCount+'</b><span>已学习</span></div><div><b style="color:#22c55e">'+masteredCount+'</b><span>已掌握(3次)</span></div><div><b>'+percent+'%</b><span>掌握率</span></div></div>';
-    html+='<button class="big-btn" onclick="startStudy()">'+btnText+'</button></div>';
-    html+='<div class="progress-card" style="margin-top:14px"><h3 style="margin-bottom:8px">学习练习</h3><div style="font-size:13px;color:#8793a5;line-height:1.6;margin-bottom:12px">完成单词学习后，可以通过专项练习巩固记忆。</div><button class="feature-btn" style="width:100%" onclick="switchTab(\'practice\')">进入专项练习</button></div>';
-    document.getElementById('home-content').innerHTML=html;
-  } catch(err) { console.error(err); }
+    studyQueue=queue;
+    studyIndex=0;
+    statKnow=0;
+    statUnknown=0;
+    initialTargetTotal=queue.length;
+    if(queue.length>1 && !due.length) studyQueue.sort(function(){return Math.random()-.5;});
+    loadWordCard();
+  } catch(err){console.error(err);}
+}
+function startTodaySession(){
+  var due=getDueAndWrong().due;
+  if(due.length) startDueReview();
+  else startStudy();
 }
 function changeHomeDictionary(id){
   if(id==='system'){activeCustomDictionaryId=null;try{localStorage.removeItem('campus_active_custom_dictionary');}catch(e){}}
@@ -1285,6 +1391,9 @@ function renderLibrary() {
 
 function selectUnit(id) {
   setCurrentUnit(id);
+  // 选择系统教材单元时，退出当前激活的自定义词典，否则首页仍会继续学习旧词典
+  activeCustomDictionaryId = null;
+  try { localStorage.removeItem('campus_active_custom_dictionary'); } catch (e) {}
   renderLibrary();
   switchTab('home');
 }
@@ -1415,32 +1524,12 @@ function loadWordCard() {
   currentWordObj = studyQueue[studyIndex];
   isAnswerShown = false;
 
-  var book = getActiveStudyBook();
-  var knowMap = getKnowMap();
-  var currentUnmastered = 0;
-  
-  for(var i=0; i<book.words.length; i++){
-      var cnt = knowMap[currentUnitId + "|" + book.words[i].word] || 0;
-      if(cnt < 3) currentUnmastered++;
-  }
-
-  var pText = "";
-  var pPercent = 0;
-
-  if (isReviewMode) {
-      pText = studyIndex + "/" + studyQueue.length;
-      pPercent = (studyIndex / studyQueue.length) * 100;
-  } else {
-      var masteredThisSession = initialTargetTotal - currentUnmastered;
-      if (masteredThisSession < 0) masteredThisSession = 0;
-      if (masteredThisSession > initialTargetTotal) masteredThisSession = initialTargetTotal;
-      
-      pText = masteredThisSession + "/" + initialTargetTotal;
-      pPercent = initialTargetTotal === 0 ? 100 : (masteredThisSession / initialTargetTotal) * 100;
-  }
-
-  document.getElementById('study-progress').style.width = pPercent + "%";
-  document.getElementById('study-count').innerText = pText;
+  // 顶部进度显示当前词库的历史学习覆盖率，不再因重新进入首页而重置为 0。
+  var progressBook = getActiveStudyBook();
+  var progressUnit = getActiveUnitKey();
+  var progress = getUnitProgress(progressUnit, progressBook ? progressBook.words : []);
+  document.getElementById('study-progress').style.width = progress.percent + "%";
+  document.getElementById('study-count').innerText = progress.learned + "/" + progress.total;
 
   var wordEl = document.getElementById('word-text');
   wordEl.innerText = currentWordObj.word;
@@ -1454,19 +1543,17 @@ function loadWordCard() {
     wordEl.style.fontSize = '38px';
   }
 
-  // 如果没有音标，则隐藏发音框
+  // 音标框始终显示：有音标则展示，无音标则在线查询并缓存；点击即可发音
   var phoneticBox = document.getElementById('phonetic-box');
-  if (currentWordObj.phonetic) {
-    phoneticBox.style.display = 'flex';
-    document.getElementById('word-phonetic').innerText = currentWordObj.phonetic;
-  } else {
-    phoneticBox.style.display = 'none';
-  }
-  
-  var safeWord = currentWordObj.word.replace(/'/g, "\\'");
+  phoneticBox.style.display = 'flex';
+  var phoneticText = currentWordObj.phonetic || getPhoneticCache()[String(currentWordObj.word).toLowerCase().trim()] || '';
+  if (phoneticText && phoneticText.charAt(0) !== '/' && phoneticText.charAt(0) !== '[') phoneticText = '/' + phoneticText + '/';
+  document.getElementById('word-phonetic').innerText = phoneticText;
+  if (!phoneticText) fetchPhonetic(currentWordObj.word);
+
   phoneticBox.onclick = function(e) {
     e.stopPropagation();
-    speakWord(safeWord);
+    speakWord(currentWordObj.word);
   };
 
   document.getElementById('mean-area').style.display = 'none';
@@ -1506,12 +1593,19 @@ function handleAction(status) {
     var metaMap = getWordMeta();
     var meta = metaMap[key] || {wrongCount:0, correctStreak:0, nextReviewAt:0};
 
+    // 新词（无记录）第一次点“认识”直接记为掌握（3）；
+    // 点过“不认识”的词需累计 3 次“认识”才掌握，期间持续重新推送。
+    var storedCount = knowMap[key];
+    // “上一个”回退重答时，掌握度照常更新，但本次会话与每日统计不重复计数
+    var firstAnswer = !currentWordObj._answered;
+    currentWordObj._answered = true;
     if (status === 'know') {
-      currentWordObj.knowCount++;
-      statKnow++;
+      currentWordObj.knowCount = (storedCount === undefined) ? 3 : Math.min(3, storedCount + 1);
+      if (firstAnswer) statKnow++;
     } else {
-      currentWordObj.knowCount = 0;
-      statUnknown++;
+      // 不认识：保留已累计的“认识”次数；已掌握词在复习中答错则重新进入学习（归零）
+      currentWordObj.knowCount = (storedCount === undefined || storedCount >= 3) ? 0 : storedCount;
+      if (firstAnswer) statUnknown++;
     }
 
     knowMap[key] = currentWordObj.knowCount;
@@ -1533,7 +1627,7 @@ function handleAction(status) {
     }
     metaMap[key] = meta;
     saveWordMeta(metaMap);
-    updateDailyStats(status === 'know');
+    if (firstAnswer) updateDailyStats(status === 'know');
 
     // 无论认识或不认识，先清理当前词在后续队列中的重复项
     for (var q = studyQueue.length - 1; q > studyIndex; q--) {
@@ -1543,8 +1637,8 @@ function handleAction(status) {
       }
     }
 
-    // 认识：本轮不再重复出现；不认识：稍后重新安排一次
-    if (status !== 'know') {
+    // 未掌握（认识次数<3）：稍后重新推送，直到累计 3 次“认识”；已掌握：本轮不再出现
+    if (currentWordObj.knowCount < 3) {
       var offset = Math.floor(Math.random() * 8) + 3;
       var insertPos = Math.min(studyQueue.length, studyIndex + offset);
       studyQueue.splice(insertPos, 0, {
@@ -1566,22 +1660,69 @@ function exitStudy() {
   if(confirm("确定要退出本次学习吗？进度将保存。")) { switchTab('home'); }
 }
 
-function speakWord(word) {
-  try {
-    var audioUrl = "https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(word) + "&type=2";
-    var audio = new Audio(audioUrl);
-    var playPromise = audio.play();
-    
-    if (playPromise !== undefined) {
-      playPromise.catch(function(error) {
-        try {
-          var utter = new SpeechSynthesisUtterance(word);
-          utter.lang = "en-US";
-          speechSynthesis.speak(utter);
-        } catch (e) {}
-      });
+// 音标在线查询与本地缓存（针对词库中缺失音标的单词，含自定义导入词典）
+var phoneticCache = null;
+function getPhoneticCache(){
+  if(!phoneticCache){try{phoneticCache=JSON.parse(localStorage.getItem('wordPhoneticV1')||'{}');}catch(e){phoneticCache={};}}
+  return phoneticCache;
+}
+function fetchPhonetic(word){
+  var key=String(word||'').toLowerCase().trim();
+  if(!key||getPhoneticCache()[key]!==undefined)return;
+  if(!/^[a-z][a-z'\-. ]*$/i.test(key)){getPhoneticCache()[key]='';return;}
+  var xhr=new XMLHttpRequest();
+  xhr.open('GET','https://api.dictionaryapi.dev/api/v2/entries/en/'+encodeURIComponent(key));
+  xhr.timeout=8000;
+  xhr.onload=function(){
+    var ph='';
+    try{
+      var data=JSON.parse(xhr.responseText);
+      if(Array.isArray(data)){
+        for(var i=0;i<data.length&&!ph;i++){
+          if(data[i].phonetic)ph=data[i].phonetic;
+          else if(Array.isArray(data[i].phonetics)){
+            for(var j=0;j<data[i].phonetics.length;j++){if(data[i].phonetics[j].text){ph=data[i].phonetics[j].text;break;}}
+          }
+        }
+      }
+    }catch(e){}
+    if(xhr.status===404||ph){
+      var cache=getPhoneticCache();cache[key]=ph;
+      try{localStorage.setItem('wordPhoneticV1',JSON.stringify(cache));}catch(e){}
+      if(ph&&currentWordObj&&String(currentWordObj.word).toLowerCase().trim()===key){
+        if(ph.charAt(0)!=='/'&&ph.charAt(0)!=='[')ph='/'+ph+'/';
+        document.getElementById('word-phonetic').innerText=ph;
+      }
     }
-  } catch (err) {}
+  };
+  xhr.onerror=xhr.ontimeout=function(){};
+  try{xhr.send();}catch(e){}
+}
+
+function speakWord(word) {
+  word = String(word || '').trim();
+  if (!word) return;
+  var fellBack = false;
+  var audio = null;
+  function fallback() {
+    if (fellBack) return;
+    fellBack = true;
+    if (audio) { try { audio.pause(); } catch (e) {} }
+    try {
+      var utter = new SpeechSynthesisUtterance(word);
+      utter.lang = "en-US";
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    } catch (e) {}
+  }
+  try {
+    audio = new Audio("https://dict.youdao.com/dictvoice?audio=" + encodeURIComponent(word) + "&type=2");
+    audio.onerror = fallback;
+    var playPromise = audio.play();
+    if (playPromise && playPromise.catch) playPromise.catch(fallback);
+    // 网络卡住（未报错但也无声）时，2.5 秒后改用浏览器语音
+    setTimeout(function () { if (audio.readyState < 2) fallback(); }, 2500);
+  } catch (err) { fallback(); }
 }
 
 window.onload = function() { loadCustomDictionaries(); switchTab('home'); if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('./sw.js').catch(function(){}); };
